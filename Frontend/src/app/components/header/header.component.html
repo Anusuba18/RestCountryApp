@@ -1,0 +1,15 @@
+<div class="site-header">
+  <div class="left">
+    <button *ngIf="showBack" class="back-btn" (click)="goBack()">←</button>
+
+    <a routerLink="/" class="logo-text">
+      REST Countries
+    </a>
+  </div>
+
+  <nav>
+    <a routerLink="/" routerLinkActive="active" class="nav-link" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+    <a routerLink="/countries" routerLinkActive="active" class="nav-link">Countries</a>
+    <a routerLink="/about" routerLinkActive="active" class="nav-link">About</a>
+  </nav>
+</div>

@@ -1,0 +1,42 @@
+<div class="header">
+  <h2>Countries</h2>
+
+  <div class="search-box">
+    <select [(ngModel)]="searchType">
+      <option value="all">Select</option>
+      <option value="name">By Name</option>
+      <option value="code">By Country Code</option>
+      <option value="capital">By Capital</option>
+      <option value="currency">By Currency</option>
+      <option value="language">By Language</option>
+      <option value="continent">By Continent</option>
+    </select>
+
+    <input
+      type="text"
+      placeholder="Search..."
+      [(ngModel)]="searchText"
+    />
+
+    <button (click)="searchCountries()">Search</button>
+  </div>
+</div>
+
+<div class="countries-container">
+  <div
+    class="country-card"
+    *ngFor="let country of countries"
+  >
+    <img
+      class="country-flag"
+      [src]="country.flags.png"
+      [alt]="country.name.common"
+      (click)="openCountry(country.cca3)" style="border: 1.5px solid rgba(51, 58, 47, 0.4);
+"
+    />
+
+    <p class="country-name">
+      {{ country.name.common }}
+    </p>
+  </div>
+</div>

@@ -1,0 +1,6 @@
+# .NET Backend
+Backend/bin/
+Backend/obj/
+Backend/*.user
+Backend/*.suo
+Backend/.vs/

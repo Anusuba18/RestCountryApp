@@ -1,0 +1,32 @@
+<div class="detail-wrapper" *ngIf="country">
+  <!-- <button class="back-btn" (click)="goBack()">←</button> -->
+
+  <div class="detail-card">
+    <div class="left">
+      <img [src]="country.flags.svg" style="border: 1.5px solid rgba(51, 58, 47, 0.4);
+"/>
+    </div>
+
+    <div class="right">
+      <h2>{{ country.name.common }}</h2>
+
+      <ul>
+        <li><b>Capital:</b> {{ country.capital?.join(', ') }}</li>
+        <li><b>Code:</b> {{ country.cca3 }}</li>
+        <li><b>Region:</b> {{ country.region }}</li>
+        <li><b>Subregion:</b> {{ country.subregion }}</li>
+        <li><b>Population:</b> {{ country.population | number }}</li>
+        <li><b>Driving Side:</b> {{ country.car.side }}</li>
+        <li *ngFor="let lang of country.languages | keyvalue"><b>Languages:</b>
+    {{ lang.value }}
+  </li>
+        <li *ngFor="let cur of country.currencies | keyvalue"><b>Currency:</b>
+    {{ $any(cur.value).name }}
+    <span *ngIf="$any(cur.value).symbol">
+      ({{ $any(cur.value).symbol }})
+    </span>
+  </li>
+      </ul>
+    </div>
+  </div>
+</div>

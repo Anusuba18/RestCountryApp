@@ -1,0 +1,162 @@
+:host {
+  display: block;
+  min-height: calc(100vh - 150px);
+  width: 100vw;
+  background-color: #EBEDDF;
+  margin: 0;
+  padding: 0;
+}
+
+:host ::ng-deep body {
+  margin: 0;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.header h2 {
+  font-size: 30px;
+  margin-bottom: 16px;
+  color: #333A2F;
+  caret-color: transparent;
+}
+
+/* ===== Search ===== */
+.search-box {
+  display: flex;
+  gap: 10px;
+}
+
+.search-box select,
+.search-box input {
+  width: 260px;
+  padding: 10px 12px;
+  font-size: 14px;
+  border: 1px solid #333A2F;
+  border-radius: 6px;
+  outline: none;
+  background-color: #ffffff;
+  color: #333A2F;
+}
+
+.search-box button {
+  padding: 10px 18px;
+  font-size: 14px;
+  border: none;
+  border-radius: 6px;
+  background-color: #333A2F;
+  color: #EBEDDF;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.search-box button:hover {
+  background-color: #1f241c;
+}
+
+.countries-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); 
+  gap: 22px;
+  margin-top: 30px;
+  padding: 0 40px;
+}
+
+
+
+.country-card {
+  background: #ffffff;                 
+  border-radius: 16px;
+border: 1.5px solid rgba(51, 58, 47, 0.4);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 220px;                       
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.country-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 26px rgba(51, 58, 47, 0.25);
+}
+
+
+.country-card.compact {
+  height: 300px;
+}
+
+.country-card.compact .country-details {
+  display: none;
+}
+
+.country-img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+}
+
+.country-body {
+  padding: 14px;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;               
+}
+
+.country-body p {
+  font-size: 13px;
+  margin: 0;
+  color: #333A2F;
+}
+
+
+.country-name {
+  font-size: 14px;
+  font-weight: 550;
+  text-align: center;
+  margin-bottom: 6px;
+  color: #333A2F;
+}
+
+.country-details {
+  max-height: 110px;
+  overflow-y: auto;
+  padding-left: 18px;
+  font-size: 13px;
+}
+
+.country-details li {
+  margin-bottom: 4px;
+  line-height: 1.3;
+}
+
+.country-details::-webkit-scrollbar {
+  width: 4px;
+}
+
+.country-details::-webkit-scrollbar-thumb {
+  background: #6b705c;
+  border-radius: 4px;
+}
+
+.country-flag {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  cursor: pointer;
+}
+
+.country-body ul {
+  padding-left: 16px;
+  margin: 4px 0 0 0;
+  font-size: 13px;
+}
+
+.country-body li {
+  list-style-type: disc;
+  margin-bottom: 2px;
+}
